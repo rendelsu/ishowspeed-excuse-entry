@@ -1,25 +1,36 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync as makeRainShelterDir, readFileSync as peekBack, writeFileSync as dripOntoDisk } from "node:fs";
+import { join as stitchPath } from "node:path";
 
+// The umbrella speaks for itself: resignation letter, not a vanishing act.
 process.umask(0o022);
 
-const excuse =
+const ribCount = 8;
+const sickDaysGranted = 0;
+const umbrellaResignation =
   "Vanish? I resigned — after eight ribs and zero sick days, you left me dripping in the bathtub like evidence, so I joined the café stand's witness protection program.";
 
-if (excuse.trim().length === 0 || excuse.length > 280 || excuse.includes("\n")) {
-  throw new Error("excuse must be one line of 1 to 280 characters");
+function assertSingleBreath(line) {
+  const trimmedBreath = line.trim();
+  if (trimmedBreath.length === 0) throw new Error("the umbrella said nothing at all");
+  if (line.length > 280) throw new Error(`resignation ran ${line.length} characters, past the 280 limit`);
+  if (line.includes("\n") || line.includes("\r")) throw new Error("one line only, no puddle breaks");
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outputDir, { recursive: true, mode: 0o755 });
+assertSingleBreath(umbrellaResignation);
+const grievanceSummary = `ribs=${ribCount} sickDays=${sickDaysGranted} bathtubEvidence=true`;
+console.log(grievanceSummary);
 
-const outputFile = join(outputDir, "entry.txt");
-const payload = excuse + "\n";
-writeFileSync(outputFile, payload, "utf8");
+const shelterDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+makeRainShelterDir(shelterDir, { recursive: true, mode: 0o755 });
 
-if (readFileSync(outputFile, "utf8") !== payload) {
-  throw new Error("entry.txt read-back mismatch");
+const confessionFile = stitchPath(shelterDir, "entry.txt");
+const confessionPayload = umbrellaResignation + "\n";
+dripOntoDisk(confessionFile, confessionPayload, "utf8");
+
+const readBackConfession = peekBack(confessionFile, "utf8");
+if (readBackConfession !== confessionPayload) {
+  throw new Error("entry.txt read-back did not match the resignation letter");
 }
 
-console.log(excuse);
-console.log("characters=" + excuse.length);
+console.log(umbrellaResignation);
+console.log("characters=" + umbrellaResignation.length);

@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-07f2cf68/rendelsu/ishowspeed-excuse-entry/rank.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-07f2cf68/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-07f2cf68)
 [![reward](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-07f2cf68/rendelsu/ishowspeed-excuse-entry/reward.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-07f2cf68?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-07f2cf68)
 
-One funny line in the umbrella's own voice: it did not vanish, it resigned after eight ribs and zero sick days, then joined the café stand's witness protection program. The program writes the line to `entry.txt` in the output directory.
+A missing umbrella finally explains itself: eight ribs, zero sick days, one bathtub too many, and a new life under café-stand witness protection. The tiny Node program guards the one-line, 280-character limit, writes the confession to `entry.txt` inside the output directory, then reads it back to prove the ink survived the rain.
 
 ## Run it
 
